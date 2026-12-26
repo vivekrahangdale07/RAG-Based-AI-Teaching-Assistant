@@ -318,6 +318,41 @@ async function indexPlaylist() {
 
 
 // =================================
+// RENDER AI ANSWER
+// =================================
+
+function renderAnswer(answer) {
+
+    const answerBox = document.getElementById("answerBox");
+
+    if (!answer) {
+        answerBox.textContent = "No answer was returned.";
+        return;
+    }
+
+    // Remove escaped Markdown asterisks
+    let safeText = answer.replace(/\\\*/g, "*");
+
+    // Escape HTML to prevent XSS
+    safeText = safeText
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    // Render bold Markdown
+    safeText = safeText.replace(
+        /\*\*(.*?)\*\*/g,
+        "<strong>$1</strong>"
+    );
+
+    // Preserve line breaks
+    answerBox.innerHTML = safeText.replace(/\n/g, "<br>");
+}
+
+
+// =================================
 // ASK AI ASSISTANT
 // =================================
 
@@ -362,15 +397,12 @@ async function askQuestion() {
         );
 
         // ANSWER
-        document.getElementById("answerBox").textContent =
-            data.answer || "No answer was returned.";
+        renderAnswer(data.answer);
 
         document.getElementById("resultContainer").style.display = "block";
 
-
         // SOURCES
         renderSources(data.sources || []);
-
 
         // RECOMMENDED VIDEOS
         renderVideos(
@@ -395,10 +427,8 @@ async function askQuestion() {
 // RENDER SOURCES
 // =================================
 
-
-
-
 function renderSources(sources) {
+
     const section = document.getElementById("sourcesSection");
     const list = document.getElementById("sourcesList");
 
@@ -412,11 +442,15 @@ function renderSources(sources) {
     const groups = new Map();
 
     sources.forEach((source) => {
+
         if (typeof source === "string") {
+
             const key = source;
+
             if (!groups.has(key)) {
                 groups.set(key, { title: source, items: [] });
             }
+
             groups.get(key).items.push(source);
             return;
         }
@@ -426,17 +460,21 @@ function renderSources(sources) {
             : `source:${source.source || source.title || "Study Material"}`;
 
         if (!groups.has(key)) {
+
             groups.set(key, {
                 title: source.video_title || source.source || source.title || "Study Material",
                 video_id: source.video_id,
                 items: []
             });
+
         }
 
         groups.get(key).items.push(source);
+
     });
 
     groups.forEach((group) => {
+
         const card = document.createElement("div");
         card.className = "source-item";
 
@@ -445,55 +483,70 @@ function renderSources(sources) {
         card.appendChild(title);
 
         if (group.video_id) {
+
             const id = document.createElement("p");
             id.textContent = `Video ID: ${group.video_id}`;
             card.appendChild(id);
+
         }
 
         group.items.forEach((source) => {
+
             const chunk = document.createElement("div");
             chunk.className = "source-chunk";
 
             if (typeof source === "object") {
+
                 if (source.start_timestamp && source.video_id) {
+
                     const link = document.createElement("a");
                     const seconds = Math.floor(Number(source.start_time));
 
                     link.href = `https://www.youtube.com/watch?v=${encodeURIComponent(source.video_id)}&t=${seconds}s`;
                     link.target = "_blank";
                     link.rel = "noopener noreferrer";
+
                     link.textContent =
                         `Watch: ${source.start_timestamp}` +
                         (source.end_timestamp ? ` – ${source.end_timestamp}` : "");
 
                     chunk.appendChild(link);
+
                 }
 
                 if (source.page_numbers?.length) {
+
                     const page = document.createElement("p");
                     page.textContent = `Pages: ${source.page_numbers.join(", ")}`;
                     chunk.appendChild(page);
+
                 }
 
                 if (source.text) {
+
                     const snippet = document.createElement("p");
                     snippet.className = "source-snippet";
+
                     snippet.textContent = source.text.length > 250
                         ? source.text.substring(0, 250) + "..."
                         : source.text;
+
                     chunk.appendChild(snippet);
+
                 }
+
             }
 
             card.appendChild(chunk);
+
         });
 
         list.appendChild(card);
+
     });
 
     section.style.display = "block";
 }
-
 
 
 // =================================

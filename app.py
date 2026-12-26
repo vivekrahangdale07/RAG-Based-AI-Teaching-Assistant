@@ -1,7 +1,11 @@
 
+import os
+import hmac
 from pathlib import Path
-from flask import Flask, request, jsonify, render_template
-from flask import Flask, request, jsonify
+from flask import (
+    Flask, request, jsonify, render_template,
+    Response
+)
 
 from rag.pipeline import RAGPipeline
 from ingestion.document_loader import load_document, load_youtube
@@ -9,6 +13,29 @@ from ingestion.playlist_extractor import extract_playlist_transcripts
 
 
 app = Flask(__name__)
+
+@app.before_request
+def require_auth():
+
+    username = os.environ.get("APP_USERNAME")
+    password = os.environ.get("APP_PASSWORD")
+
+    # Fail closed: credentials missing means app is inaccessible.
+    if not username or not password:
+        return "Server authentication is not configured.", 503
+
+    auth = request.authorization
+
+    if (
+        not auth
+        or not hmac.compare_digest(auth.username or "", username)
+        or not hmac.compare_digest(auth.password or "", password)
+    ):
+        return Response(
+            "Authentication required.",
+            401,
+            {"WWW-Authenticate": 'Basic realm="EduMind AI"'}
+        )
 
 UPLOAD_FOLDER = Path("uploads")
 VECTOR_FOLDER = Path("vector_data")
