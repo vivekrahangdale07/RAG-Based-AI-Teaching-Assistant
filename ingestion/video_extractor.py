@@ -4,7 +4,7 @@ import tempfile
 import os
 from pathlib import Path
 
-from ingestion.speech_model import model
+from ingestion.speech_model import get_speech_model
 from ingestion.text_extractor import text_to_document
 
 
@@ -53,6 +53,7 @@ def video_to_text(video_path):
     audio_path = extract_audio(video_path)
 
     try:
+        model = get_speech_model()
         result = model.transcribe(
             str(audio_path),
             language="hi",

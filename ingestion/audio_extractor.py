@@ -1,6 +1,6 @@
 
 from pathlib import Path
-from ingestion.speech_model import model
+from ingestion.speech_model import get_speech_model
 from ingestion.text_extractor import text_to_document
 
 
@@ -11,6 +11,8 @@ def audio_to_text(audio_path, language="hi", translate=True):
 
     if not audio_path.exists():
         raise FileNotFoundError(f"Audio not found: {audio_path}")
+
+    model = get_speech_model()
 
     original = model.transcribe(
         str(audio_path),
