@@ -11,6 +11,10 @@ from rag.pipeline import RAGPipeline
 from ingestion.document_loader import load_document, load_youtube
 from ingestion.playlist_extractor import extract_playlist_transcripts
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 
 app = Flask(__name__)
 

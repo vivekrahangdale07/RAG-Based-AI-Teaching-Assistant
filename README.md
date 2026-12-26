@@ -14,6 +14,7 @@ An AI-powered teaching assistant that answers questions using uploaded study mat
 - **Hallucination control:** Abstain when the supplied material does not contain the requested information.
 - **Evaluation:** Evaluate retrieval and answer quality using precision, recall, faithfulness, relevancy, and completeness.
 - **Web interface:** Flask-based interface for uploading materials and asking questions.
+- **Authentication:** Basic HTTP authentication for protecting the web application.
 
 ## Tech Stack
 
@@ -43,9 +44,15 @@ RAG-Based-AI-Teaching-Assistant/
 ├── tests/
 │   ├── manual/
 │   └── evaluation_dataset.json
+│
+├── uploads/              # Local uploaded files
+├── transcripts/          # Generated transcripts
+├── vector_data/          # Local vector database
+│
 ├── requirements.txt
-├── .env
-└── .gitignore
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 ## Installation
@@ -54,7 +61,8 @@ RAG-Based-AI-Teaching-Assistant/
 
 ```bash
 git clone https://github.com/vivekrahangdale07/RAG-Based-AI-Teaching-Assistant.git
-cd "RAG Based AI Teaching Asistant"
+
+cd RAG-Based-AI-Teaching-Assistant
 ```
 
 ### 2. Create a virtual environment
@@ -63,7 +71,7 @@ cd "RAG Based AI Teaching Asistant"
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate on Windows:
 
 ```powershell
 .venv\Scripts\activate
@@ -85,9 +93,11 @@ Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
+APP_USERNAME=admin
+APP_PASSWORD=ada123!
 ```
 
-Never commit your actual API key.
+Never commit your actual API key or credentials.
 
 ### 6. Run the application
 
@@ -102,18 +112,28 @@ Open the local URL displayed in your terminal.
 Run the automated test suite:
 
 ```bash
-pytest -v
+python -m pytest -v
 ```
+
+## Important Notes
+
+- The vector database and uploaded study materials are stored locally and are excluded from Git.
+- On a fresh installation, upload and index your study materials again.
+- Whisper may download its model weights on first use.
+- A valid Google Gemini API key is required for answer generation.
+- Audio and video processing requires FFmpeg.
 
 ## Current Status
 
-The core RAG pipeline, multi-format ingestion, retrieval, answer generation, source references, YouTube playlist support, and evaluation framework have been implemented.
+The core RAG pipeline, multi-format ingestion, semantic retrieval, answer generation, source references, YouTube playlist support, and evaluation framework have been implemented.
 
-The project is undergoing final cleanup and deployment preparation.
+The application has been tested locally and exposed publicly using a temporary Cloudflare Quick Tunnel.
+
+**Note:** The Quick Tunnel is not permanent hosting. The application remains accessible only while the local server, tunnel process, PC, and internet connection are running.
 
 ## Future Improvements
 
-- Production deployment
+- Permanent cloud deployment
 - Persistent cloud storage
 - Improved retrieval evaluation
 - Better scalability for large documents and playlists
@@ -121,4 +141,3 @@ The project is undergoing final cleanup and deployment preparation.
 ## Author
 
 Developed as an AI and Data Science project.
-
