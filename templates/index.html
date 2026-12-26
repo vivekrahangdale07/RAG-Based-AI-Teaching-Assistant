@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMind AI | Teaching Assistant</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EduMind AI</h2>
+                <span>Learning Workspace</span>
+            </div>
+        </div>
+
+        <button class="new-chat-btn"
+                onclick="document.getElementById('queryInput').focus()">
+            <span>＋</span> New Chat
+        </button>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <a href="#chatSection" class="nav-item active">
+                <span>◈</span> AI Assistant
+            </a>
+
+            <a href="#uploadSection" class="nav-item">
+                <span>▤</span> Study Materials
+            </a>
+
+            <a href="#youtubeSection" class="nav-item">
+                <span>▶</span> YouTube Library
+            </a>
+        </div>
+
+        <div class="sidebar-info">
+            <div class="status-dot"></div>
+            <div>
+                <strong>AI System</strong>
+                <span>Ready to learn</span>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="topbar-label">YOUR PERSONAL LEARNING SPACE</p>
+                <h2>AI Teaching Assistant</h2>
+            </div>
+
+            <div class="topbar-badge">
+                <span class="status-dot"></span>
+                RAG Enabled
+            </div>
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="workspace">
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+                <div class="welcome-icon">✦</div>
+
+                <h1>Learn smarter with <span>AI.</span></h1>
+
+                <p>
+                    Upload your study materials, index YouTube lectures,
+                    and get answers grounded in your learning resources.
+                </p>
+            </section>
+
+
+            <!-- RESOURCE CARDS -->
+            <section class="resource-grid">
+
+                <!-- FILE UPLOAD -->
+                <div class="resource-card" id="uploadSection">
+
+                    <div class="card-heading">
+                        <div class="resource-icon purple">▤</div>
+                        <span class="step-label">01 / DOCUMENTS</span>
+                    </div>
+
+                    <h3>Upload Study Materials</h3>
+
+                    <p>
+                        Add PDFs, presentations, text files,
+                        audio or video lectures.
+                    </p>
+
+                    <label for="fileInput" class="upload-area">
+                        <span class="upload-symbol">↑</span>
+                        <strong>Choose a file</strong>
+                        <small>PDF, PPT, PPTX, TXT, MP3, WAV, MP4</small>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".pdf,.ppt,.pptx,.mp3,.wav,.mp4,.txt"
+                    >
+
+                    <button id="uploadBtn"
+                            class="primary-btn"
+                            onclick="uploadFile()">
+                        Upload &amp; Index <span>→</span>
+                    </button>
+
+                    <div id="uploadStatus" class="status"></div>
+
+                </div>
+
+
+                <!-- YOUTUBE -->
+                <div class="resource-card" id="youtubeSection">
+
+                    <div class="card-heading">
+                        <div class="resource-icon red">▶</div>
+                        <span class="step-label">02 / YOUTUBE</span>
+                    </div>
+
+                    <h3>Import YouTube Content</h3>
+
+                    <p>
+                        Index individual lectures or entire
+                        playlists to build your knowledge base.
+                    </p>
+
+                    <label class="input-label" for="ytUrl">
+                        YouTube URL
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ytUrl"
+                        class="modern-input"
+                        placeholder="Paste video or playlist URL..."
+                    >
+
+                    <label class="input-label" for="maxVideos">
+                        Maximum playlist videos
+                    </label>
+
+                    <input
+                        type="number"
+                        id="maxVideos"
+                        class="modern-input"
+                        placeholder="Optional"
+                        min="1"
+                    >
+
+                    <div class="button-row">
+                        <button id="ytBtn"
+                                class="secondary-btn"
+                                onclick="indexYouTube()">
+                            Index Video
+                        </button>
+
+                        <button id="playlistBtn"
+                                class="primary-btn"
+                                onclick="indexPlaylist()">
+                            Index Playlist
+                        </button>
+                    </div>
+
+                    <div id="ytStatus" class="status"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHAT SECTION -->
+            <section class="chat-section" id="chatSection">
+
+                <div class="chat-heading">
+                    <div>
+                        <span class="step-label">03 / ASK &amp; LEARN</span>
+                        <h2>Ask your AI Assistant</h2>
+                        <p>Get answers from your indexed study materials.</p>
+                    </div>
+
+                    <div class="ai-indicator">
+                        <span class="status-dot"></span>
+                        Online
+                    </div>
+                </div>
+
+
+                <!-- QUESTION INPUT -->
+                <div class="chat-input-container">
+
+                    <textarea
+                        id="queryInput"
+                        placeholder="Ask anything about your study materials..."
+                        rows="3"
+                    ></textarea>
+
+                    <div class="chat-input-footer">
+                        <span>✦ Answers are grounded in your resources</span>
+
+                        <button id="askBtn"
+                                class="ask-btn"
+                                onclick="askQuestion()">
+                            Ask Assistant <span>→</span>
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="askStatus" class="status"></div>
+
+
+                <!-- RESULT -->
+                <div id="resultContainer" style="display:none;">
+
+                    <div class="result-divider"></div>
+
+                    <div class="section-label">
+                        <span>✦</span> GENERATED ANSWER
+                    </div>
+
+                    <div id="answerBox" class="answer-box"></div>
+
+
+                    <!-- SOURCES -->
+                    <div id="sourcesSection" style="display:none;">
+
+                        <div class="section-label">
+                            <span>▤</span> SOURCE REFERENCES
+                        </div>
+
+                        <div id="sourcesList" class="source-list"></div>
+
+                    </div>
+
+
+                    <!-- RECOMMENDED VIDEOS -->
+                    <div id="videosSection" style="display:none;">
+
+                        <div class="section-label">
+                            <span>▶</span> RECOMMENDED LECTURES
+                        </div>
+
+                        <div id="videosList" class="video-list"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                <span>EduMind AI</span>
+                <span>Powered by Retrieval Augmented Generation</span>
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

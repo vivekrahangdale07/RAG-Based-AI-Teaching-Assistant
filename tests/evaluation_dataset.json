@@ -1,0 +1,136 @@
+
+[
+  {
+  "id": 1,
+  "question": "What is Machine Learning?",
+  "expected_answer": "Machine Learning is a subset of Artificial Intelligence.",
+  "expected_sources": ["ML_Updated.txt"],
+  "required_points": [
+    "Machine Learning is a subset of Artificial Intelligence."
+  ],
+  "type": "factual"
+},
+  {
+    "id": 2,
+    "question": "What is Gradient Boosting?",
+    "expected_answer": "Gradient Boosting is an ensemble learning technique that combines multiple weak learners to build a stronger predictive model.",
+    "expected_sources": ["ML_Updated.txt"],
+    "type": "factual"
+  },
+  {
+    "id": 3,
+    "question": "What is Random Forest?",
+    "expected_answer": "Random Forest is an ensemble learning algorithm that combines multiple decision trees to improve prediction accuracy.",
+    "expected_sources": ["ML.pdf", "ML_Updated.txt"],
+    "type": "factual"
+  },
+  {
+    "id": 4,
+    "question": "Which types of Machine Learning are included in the syllabus?",
+    "expected_answer": "The syllabus includes supervised learning, unsupervised learning and reinforcement learning.",
+    "expected_sources": ["ML.pdf"],
+    "type": "list"
+  },
+  {
+    "id": 5,
+    "question": "Which regression techniques are mentioned in the syllabus?",
+    "expected_answer": "Linear regression, multiple regression and logistic regression.",
+    "expected_sources": ["ML.pdf"],
+    "type": "list"
+  },
+  {
+    "id": 6,
+    "question": "Which decision tree algorithms are mentioned?",
+    "expected_answer": "ID3 and CART are mentioned in the syllabus.",
+    "expected_sources": ["ML.pdf"],
+    "type": "factual"
+  },
+  {
+    "id": 7,
+    "question": "Which algorithms are mentioned under ensemble learning?",
+    "expected_answer": "Voting, ECOC, bagging, Random Forest, AdaBoost and stacking are mentioned.",
+    "expected_sources": ["ML.pdf"],
+    "type": "list"
+  },
+  {
+    "id": 8,
+    "question": "Which clustering algorithms are mentioned in the syllabus?",
+    "expected_answer": "K-means and K-modes are mentioned.",
+    "expected_sources": ["ML.pdf"],
+    "type": "list"
+  },
+  {
+  "id": 9,
+  "question": "Which topics related to Gaussian Mixture Models and EM are listed in the syllabus?",
+  "expected_answer": "Gaussian Mixture Models and the Expectation-Maximization (EM) algorithm are listed as topics.",
+  "expected_sources": ["ML.pdf"],
+  "required_points": [
+    "Gaussian Mixture Models are listed as a syllabus topic.",
+    "The Expectation-Maximization algorithm is listed as a syllabus topic."
+  ],
+  "type": "list"
+},
+  {
+    "id": 10,
+    "question": "Which nearest-neighbour methods are included in the syllabus?",
+    "expected_answer": "Nearest-neighbour methods and KD-tree are included.",
+    "expected_sources": ["ML.pdf"],
+    "type": "list"
+  },
+  {
+    "id": 11,
+    "question": "Which techniques are mentioned for classification in the syllabus?",
+    "expected_answer": "Decision trees, logistic regression, neural networks, SVM and KNN are among the listed techniques.",
+    "expected_sources": ["ML.pdf"],
+    "type": "list"
+  },
+  {
+    "id": 12,
+    "question": "Does the study material mention Support Vector Machines?",
+    "expected_answer": "Yes. Support Vector Machines (SVM) are listed as a Machine Learning topic.",
+    "expected_sources": ["ML.pdf"],
+    "type": "factual"
+  },
+  {
+    "id": 13,
+    "question": "Does the study material mention neural networks?",
+    "expected_answer": "Yes. Neural networks are listed as a topic in the study material.",
+    "expected_sources": ["ML.pdf"],
+    "type": "factual"
+  },
+  {
+    "id": 14,
+    "question": "How does Random Forest improve prediction accuracy according to the material?",
+    "expected_answer": "It combines multiple decision trees to improve prediction accuracy.",
+    "expected_sources": ["ML.pdf", "ML_Updated.txt"],
+    "type": "reasoning"
+  },
+  {
+    "id": 15,
+    "question": "How does Gradient Boosting create a stronger predictive model?",
+    "expected_answer": "It combines multiple weak learners to build a stronger predictive model.",
+    "expected_sources": ["ML_Updated.txt"],
+    "type": "reasoning"
+  },
+  {
+    "id": 16,
+    "question": "Explain the mathematical derivation of the backpropagation algorithm.",
+    "expected_answer": "The available study material does not provide enough information to explain this derivation.",
+    "expected_sources": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 17,
+    "question": "What is the exact accuracy of the Random Forest model discussed in the material?",
+    "expected_answer": "The material does not provide an exact accuracy value.",
+    "expected_sources": [],
+    "type": "unanswerable"
+  },
+  {
+    "id": 18,
+    "question": "Compare Gradient Boosting and Random Forest based on the provided material.",
+    "expected_answer": "Gradient Boosting combines multiple weak learners to build a stronger model, while Random Forest combines multiple decision trees to improve prediction accuracy.",
+    "expected_sources": ["ML.pdf", "ML_Updated.txt"],
+    "type": "comparison"
+  }
+]

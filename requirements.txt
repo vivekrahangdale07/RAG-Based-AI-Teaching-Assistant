@@ -1,0 +1,11 @@
+
+Flask
+google-genai
+numpy
+openai-whisper
+PyMuPDF
+python-dotenv
+python-pptx
+sentence-transformers
+youtube-transcript-api
+yt-dlp

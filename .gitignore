@@ -1,0 +1,28 @@
+
+# Environment
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated data
+uploads/
+transcripts/
+vector_data/
+vector_data_backup/
+vector_data_eval/
+vector_data_playlist_test/
+test_vector_data/
+test_playlist_data/
+test_playlist_data_backup/
+
+# Temporary files
+*.log
+search_results.txt
+pipeline_data/
+playlist_checkpoint/
