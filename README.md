@@ -53,7 +53,7 @@ RAG-Based-AI-Teaching-Assistant/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/vivekrahangdale07/RAG-Based-AI-Teaching-Assistant.git
 cd "RAG Based AI Teaching Asistant"
 ```
 
@@ -121,3 +121,4 @@ The project is undergoing final cleanup and deployment preparation.
 ## Author
 
 Developed as an AI and Data Science project.
+
