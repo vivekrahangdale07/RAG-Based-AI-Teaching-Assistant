@@ -42,7 +42,7 @@ def require_auth():
         )
 
 UPLOAD_FOLDER = Path("uploads")
-VECTOR_FOLDER = Path("vector_data")
+VECTOR_FOLDER = Path("vector_data_gemini")
 
 UPLOAD_FOLDER.mkdir(exist_ok=True)
 

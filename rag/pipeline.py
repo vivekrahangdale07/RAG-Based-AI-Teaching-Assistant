@@ -2,8 +2,8 @@
 from rag.time_utils import format_timestamp
 from rag.chunking import chunk_document
 from rag.retrieval import Retriever
-from rag.embeddings import generate_embeddings
 from rag.generator import AnswerGenerator
+from rag.embeddings import generate_query_embedding
 
 
 class RAGPipeline:
@@ -123,9 +123,7 @@ class RAGPipeline:
             return expanded
     
         # Real vector-store relevance-based expansion.
-        query_embedding = generate_embeddings([
-            {"text": self._current_query}
-        ])[0]
+        query_embedding =  generate_query_embedding(self._current_query)
     
         similarity_scores = store.get_similarity_scores(query_embedding)
     

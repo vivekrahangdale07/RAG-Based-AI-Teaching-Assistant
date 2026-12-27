@@ -1,7 +1,7 @@
 
 from rag.retrieval import Retriever
 
-
+import numpy as np 
 class FakeGenerator:
 
     def generate_recommendation_reason(
@@ -68,13 +68,13 @@ def test_search_videos_classification_and_timestamp(monkeypatch):
     retriever.store.chunks = chunks
     retriever.store.embeddings = [[1.0, 0.0], [0.9, 0.1]]
 
-    def fake_embeddings(data):
-        return [[1.0, 0.0]]
+    def fake_query_embedding(query):
+        return np.array([1.0, 0.0], dtype=np.float32)
 
     monkeypatch.setattr(
-        "rag.retrieval.generate_embeddings",
-        fake_embeddings
-    )
+    "rag.retrieval.generate_query_embedding",
+    fake_query_embedding
+)
 
     def fake_search(query_embedding, top_k=3):
         return [

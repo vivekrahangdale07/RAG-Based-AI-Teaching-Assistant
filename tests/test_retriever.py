@@ -8,14 +8,12 @@ from rag.retrieval import Retriever
 def retriever(monkeypatch):
     instance = Retriever()
 
-    def fake_embeddings(chunks):
+    def fake_document_embeddings(chunks):
         vectors = {
             "Machine learning": [1.0, 0.0],
             "Python programming": [0.0, 1.0],
             "Decision trees": [0.9, 0.1],
-            "What is machine learning?": [1.0, 0.0],
             "ID3 algorithm constructs decision trees.": [0.1, 0.9],
-            "What is ID3?": [1.0, 0.0],
         }
 
         return np.array([
@@ -23,9 +21,25 @@ def retriever(monkeypatch):
             for chunk in chunks
         ], dtype=np.float32)
 
+    def fake_query_embedding(query):
+        vectors = {
+            "What is machine learning?": [1.0, 0.0],
+            "What is ID3?": [1.0, 0.0],
+        }
+
+        return np.array(
+            vectors.get(query, [0.5, 0.5]),
+            dtype=np.float32
+        )
+
     monkeypatch.setattr(
-        "rag.retrieval.generate_embeddings",
-        fake_embeddings
+        "rag.retrieval.generate_document_embeddings",
+        fake_document_embeddings
+    )
+
+    monkeypatch.setattr(
+        "rag.retrieval.generate_query_embedding",
+        fake_query_embedding
     )
 
     return instance

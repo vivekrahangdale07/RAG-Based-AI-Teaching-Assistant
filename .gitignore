@@ -26,3 +26,5 @@ test_playlist_data_backup/
 search_results.txt
 pipeline_data/
 playlist_checkpoint/
+vector_data_backup_minilm/
+vector_data_gemini/

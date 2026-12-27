@@ -1,5 +1,8 @@
 import re
-from rag.embeddings import generate_embeddings
+from rag.embeddings import (
+    generate_document_embeddings,
+    generate_query_embedding
+)
 from rag.vector_store import VectorStore
 from rag.generator import AnswerGenerator
 
@@ -14,7 +17,7 @@ class Retriever:
         if not chunks:
             raise ValueError("Chunks cannot be empty")
 
-        embeddings = generate_embeddings(chunks)
+        embeddings = generate_document_embeddings(chunks)
         self.store.add(chunks, embeddings)
 
         print("Documents indexed successfully!")
@@ -23,9 +26,7 @@ class Retriever:
         if not isinstance(query, str) or not query.strip():
             raise ValueError("Query cannot be empty")
 
-        query_embedding = generate_embeddings([
-            {"text": query}
-        ])[0]
+        query_embedding = generate_query_embedding(query)
 
         return self.store.search(
              query_embedding,
@@ -219,7 +220,7 @@ class Retriever:
         if not isinstance(query, str) or not query.strip():
             raise ValueError("Query cannot be empty")
 
-        query_embedding = generate_embeddings([
+        query_embedding = generate_document_embeddings([
             {"text": query}
         ])[0]
 
@@ -245,7 +246,7 @@ class Retriever:
         if self.store.embeddings is None or not self.store.chunks:
             raise ValueError("Vector store is empty")
     
-        query_embedding = generate_embeddings([
+        query_embedding = generate_document_embeddings([
             {"text": query}
         ])[0]
     
@@ -453,7 +454,7 @@ class Retriever:
         if not chunks:
             raise ValueError("Chunks cannot be empty")
 
-        embeddings = generate_embeddings(chunks)
+        embeddings = generate_document_embeddings(chunks)
 
         self.store.replace_source(
             chunks=chunks,
