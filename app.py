@@ -14,6 +14,12 @@ from ingestion.playlist_extractor import extract_playlist_transcripts
 from dotenv import load_dotenv
 
 load_dotenv()
+from importlib.metadata import version
+
+print(
+    "YOUTUBE TRANSCRIPT API VERSION:",
+    version("youtube-transcript-api")
+)
 
 
 app = Flask(__name__)
