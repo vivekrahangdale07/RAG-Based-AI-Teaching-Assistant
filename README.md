@@ -1,35 +1,35 @@
-# RAG-Based AI Teaching Assistant
+# EduMind AI — RAG-Based AI Teaching Assistant
 
-An AI-powered teaching assistant that answers questions using uploaded study materials and YouTube educational videos. It uses Retrieval-Augmented Generation (RAG) to provide context-grounded answers with relevant source references and video timestamps.
+EduMind AI is an AI-powered teaching assistant that answers questions using uploaded study materials and educational YouTube content. It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information and generate context-grounded answers with source references.
 
 ## Features
 
-- **Multi-format ingestion:** Supports PDF, PPT/PPTX, audio, video, and YouTube content.
-- **YouTube playlists:** Extract and index multiple videos from a playlist.
-- **Semantic search:** Retrieve relevant educational content using embeddings.
-- **Context expansion:** Include adjacent chunks to preserve context.
-- **Grounded answers:** Generate answers using retrieved study materials through Google Gemini.
-- **Source references:** Display document pages and video timestamps.
-- **Video recommendations:** Identify relevant videos based on whether they actually explain a topic.
-- **Hallucination control:** Abstain when the supplied material does not contain the requested information.
-- **Evaluation:** Evaluate retrieval and answer quality using precision, recall, faithfulness, relevancy, and completeness.
+- **Multi-format ingestion:** PDF, PPT/PPTX, audio, video, and YouTube videos.
+- **YouTube playlists:** Extract and index content from multiple playlist videos.
+- **Gemini embeddings:** Semantic retrieval using Google's `gemini-embedding-001` model with 768-dimensional embeddings.
+- **Context expansion:** Includes adjacent chunks to preserve relevant context.
+- **Grounded answer generation:** Uses Google Gemini to answer questions from retrieved study materials.
+- **Source citations:** Provides document page references and YouTube timestamps.
+- **Video recommendations:** Recommends videos based on actual topic coverage.
+- **Hallucination control:** Abstains when the provided material does not contain the requested information.
+- **Evaluation framework:** Supports retrieval and answer-quality evaluation.
 - **Web interface:** Flask-based interface for uploading materials and asking questions.
-- **Authentication:** Basic HTTP authentication for protecting the web application.
+- **Authentication:** HTTP Basic Authentication with environment-based credentials.
 
 ## Tech Stack
 
-- Python
-- Flask
-- Sentence Transformers
-- NumPy
-- Google Gemini API
-- Whisper
-- FFmpeg
-- yt-dlp
-- PyMuPDF
-- python-pptx
-- pytest
-- HTML, CSS, JavaScript
+| Component | Technology |
+|---|---|
+| Backend | Python, Flask |
+| Answer generation | Google Gemini API |
+| Embeddings | Gemini Embedding API |
+| Vector storage | NumPy |
+| Document processing | PyMuPDF, python-pptx |
+| Audio transcription | OpenAI Whisper |
+| YouTube processing | yt-dlp, YouTube Transcript API |
+| Media processing | FFmpeg |
+| Testing | pytest |
+| Frontend | HTML, CSS, JavaScript |
 
 ## Project Structure
 
@@ -45,9 +45,9 @@ RAG-Based-AI-Teaching-Assistant/
 │   ├── manual/
 │   └── evaluation_dataset.json
 │
-├── uploads/              # Local uploaded files
-├── transcripts/          # Generated transcripts
-├── vector_data/          # Local vector database
+├── uploads/
+├── transcripts/
+├── vector_data_gemini/
 │
 ├── requirements.txt
 ├── .env.example
@@ -61,7 +61,6 @@ RAG-Based-AI-Teaching-Assistant/
 
 ```bash
 git clone https://github.com/vivekrahangdale07/RAG-Based-AI-Teaching-Assistant.git
-
 cd RAG-Based-AI-Teaching-Assistant
 ```
 
@@ -85,7 +84,7 @@ pip install -r requirements.txt
 
 ### 4. Install FFmpeg
 
-Install FFmpeg and ensure it is available in your system PATH.
+Install FFmpeg and make sure it is available in your system PATH. Audio and video processing require it.
 
 ### 5. Configure environment variables
 
@@ -93,11 +92,13 @@ Create a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
-APP_USERNAME=admin
-APP_PASSWORD=ada123!
+APP_USERNAME=your_username
+APP_PASSWORD=your_strong_password
 ```
 
-Never commit your actual API key or credentials.
+Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/).
+
+**Security:** Never commit your `.env` file, API keys, or application credentials to GitHub.
 
 ### 6. Run the application
 
@@ -115,29 +116,49 @@ Run the automated test suite:
 python -m pytest -v
 ```
 
+## Retrieval and Answer Generation
+
+The application follows a RAG workflow:
+
+1. **Ingestion:** Extracts text from documents, presentations, audio, video, and YouTube content.
+2. **Chunking:** Splits extracted content into smaller chunks while preserving source metadata.
+3. **Embedding:** Generates document embeddings using Gemini Embedding API.
+4. **Storage:** Saves chunks and their embeddings in the local vector index.
+5. **Retrieval:** Converts the user's question into a query embedding and retrieves relevant chunks using semantic similarity.
+6. **Context expansion:** Adds surrounding context where appropriate.
+7. **Answer generation:** Sends retrieved context to Gemini to generate a grounded response.
+8. **Source references:** Returns relevant document pages or video timestamps.
+
+Document and query embeddings use separate retrieval task types: `RETRIEVAL_DOCUMENT` and `RETRIEVAL_QUERY`.
+
 ## Important Notes
 
-- The vector database and uploaded study materials are stored locally and are excluded from Git.
-- On a fresh installation, upload and index your study materials again.
-- Whisper may download its model weights on first use.
-- A valid Google Gemini API key is required for answer generation.
-- Audio and video processing requires FFmpeg.
+- The application uses `vector_data_gemini/` as its active vector index.
+- Vector data, uploaded files, and generated transcripts are stored locally and excluded from Git.
+- A fresh installation without an existing vector index requires uploading and indexing study materials again.
+- Whisper may download model weights on first use.
+- A valid Gemini API key is required.
+- `APP_USERNAME` and `APP_PASSWORD` are required to access the application.
+- Local uploaded files and vector indexes are not automatically persistent on temporary cloud storage.
 
-## Current Status
+## Deployment Status
 
-The core RAG pipeline, multi-format ingestion, semantic retrieval, answer generation, source references, YouTube playlist support, and evaluation framework have been implemented.
+The application has been tested locally. It was previously exposed through a temporary Cloudflare Quick Tunnel.
 
-The application has been tested locally and exposed publicly using a temporary Cloudflare Quick Tunnel.
+**Permanent cloud deployment is still pending.** A temporary tunnel is not production hosting; it depends on the local machine, server process, and internet connection remaining active.
 
-**Note:** The Quick Tunnel is not permanent hosting. The application remains accessible only while the local server, tunnel process, PC, and internet connection are running.
+Deployment must also account for memory usage during embedding generation and audio/video processing.
 
 ## Future Improvements
 
 - Permanent cloud deployment
 - Persistent cloud storage
 - Improved retrieval evaluation
-- Better scalability for large documents and playlists
+- Optimized memory usage
+- Better scalability for large documents and YouTube playlists
 
 ## Author
 
 Developed as an AI and Data Science project.
+
+GitHub: [vivekrahangdale07](https://github.com/vivekrahangdale07)
