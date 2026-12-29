@@ -65,7 +65,9 @@ def _embed_batch(texts, task_type):
                 raise ValueError("Gemini returned no embeddings.")
 
             if len(response.embeddings) != len(texts):
-                raise ValueError("Embedding count does not match input count.")
+                raise ValueError(
+                    "Embedding count does not match input count."
+                )
 
             return _normalize_embeddings([
                 item.values for item in response.embeddings
@@ -94,7 +96,12 @@ def _embed_batch(texts, task_type):
                 raise
 
             delay = 2 ** (attempt + 4)
-            print(f"Embedding API error. Retrying in {delay}s...")
+
+            print(
+                f"Embedding API error. "
+                f"Retrying in {delay}s..."
+            )
+
             time.sleep(delay)
 
 
@@ -106,7 +113,9 @@ def generate_document_embeddings(chunks):
 
     for chunk in chunks:
         if not isinstance(chunk, dict):
-            raise TypeError("Each chunk must be a dictionary.")
+            raise TypeError(
+                "Each chunk must be a dictionary."
+            )
 
         text = chunk.get("text", "")
 
@@ -117,7 +126,9 @@ def generate_document_embeddings(chunks):
 
     batches = []
 
-    for start in range(0, len(texts), BATCH_SIZE):
+    total_chunks = len(texts)
+
+    for start in range(0, total_chunks, BATCH_SIZE):
         batch = texts[start:start + BATCH_SIZE]
 
         embeddings = _embed_batch(
@@ -126,9 +137,12 @@ def generate_document_embeddings(chunks):
         )
 
         batches.append(embeddings)
-        if start + BATCH_SIZE < len(texts):
-            print(f"Completed {min(start + BATCH_SIZE, len(texts))}/{len(texts)} chunks")
-            time.sleep(15)
+
+        completed = min(start + BATCH_SIZE, total_chunks)
+
+        print(
+            f"Completed {completed}/{total_chunks} chunks"
+        )
 
     return np.vstack(batches)
 
